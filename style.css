@@ -1,0 +1,194 @@
+
+/* General Styling */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #050816, #101b38, #080d20);
+    color: white;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* Header */
+header {
+    width: 100%;
+    padding: 22px;
+    text-align: center;
+    background: #080f22;
+    border-bottom: 1px solid #087dbb;
+}
+
+header h2 {
+    color: #36cfff;
+    margin-bottom: 8px;
+}
+
+header p {
+    color: #9db5d2;
+    font-size: 13px;
+}
+
+/* Main Container */
+.container {
+    width: 90%;
+    max-width: 480px;
+    margin: 55px auto;
+    padding: 35px;
+    background: rgba(14, 24, 50, 0.95);
+    border: 1px solid #174c82;
+    border-radius: 18px;
+    text-align: center;
+    box-shadow: 0 0 30px rgba(0, 150, 255, 0.2);
+}
+
+/* Lock Icon */
+.lock-icon {
+    font-size: 50px;
+    margin-bottom: 18px;
+}
+
+/* Heading */
+h1 {
+    color: #36cfff;
+    font-size: 25px;
+    margin-bottom: 12px;
+}
+
+.description {
+    color: #aabbd4;
+    font-size: 14px;
+    line-height: 1.6;
+    margin-bottom: 25px;
+}
+
+/* Password Input */
+.password-box {
+    display: flex;
+    background: #080f22;
+    border: 1px solid #237bb5;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.password-box input {
+    width: 100%;
+    padding: 15px;
+    background: transparent;
+    border: none;
+    outline: none;
+    color: white;
+    font-size: 15px;
+}
+
+.password-box button {
+    background: #087dbb;
+    color: white;
+    border: none;
+    padding: 0 15px;
+    cursor: pointer;
+}
+
+/* Strength Bar */
+.strength-container {
+    height: 9px;
+    background: #28354c;
+    border-radius: 10px;
+    margin: 25px 0 15px;
+    overflow: hidden;
+}
+
+#strengthFill {
+    height: 100%;
+    width: 0%;
+    background: #ff4d4d;
+    transition: 0.3s;
+}
+
+#strengthText {
+    font-size: 17px;
+    margin-bottom: 20px;
+    color: white;
+}
+
+/* Security Requirements */
+.criteria {
+    text-align: left;
+    background: #09152b;
+    padding: 18px;
+    border-radius: 10px;
+}
+
+.criteria h3 {
+    color: #36cfff;
+    margin-bottom: 15px;
+}
+
+.criteria p {
+    margin: 13px 0;
+    color: #b8c9df;
+    font-size: 14px;
+}
+
+/* Feedback */
+#feedback {
+    margin: 20px 0;
+    color: #36cfff;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+/* Reset Button */
+.reset {
+    width: 100%;
+    padding: 13px;
+    border: none;
+    border-radius: 8px;
+    background: #087dbb;
+    color: white;
+    font-size: 15px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.reset:hover {
+    background: #05a6e8;
+    box-shadow: 0 0 15px #087dbb;
+}
+
+/* Footer */
+footer {
+    width: 100%;
+    text-align: center;
+    padding: 22px;
+    margin-top: auto;
+    background: #080f22;
+    border-top: 1px solid #174c82;
+    color: #8298b7;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+footer p:first-child {
+    color: #36cfff;
+    font-weight: bold;
+    font-size: 16px;
+}
+
+/* Mobile Responsive */
+@media (max-width: 500px) {
+    .container {
+        padding: 22px;
+        margin: 30px auto;
+    }
+
+    h1 {
+        font-size: 22px;
+    }
+}

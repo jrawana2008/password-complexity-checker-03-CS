@@ -1,0 +1,92 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Password Complexity Checker | Rawana</title>
+
+    <!-- CSS File -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header>
+        <h2>🔐 CyberShield</h2>
+        <p>Personal Password Security Tool</p>
+    </header>
+
+    <main class="container">
+
+        <div class="lock-icon">🔒</div>
+
+        <h1>Password Complexity Checker</h1>
+
+        <p class="description">
+            Check your password strength and improve your security.
+        </p>
+
+        <div class="password-box">
+
+            <input
+                type="password"
+                id="password"
+                placeholder="Enter your password"
+                autocomplete="new-password"
+            >
+
+            <button type="button" id="togglePassword">
+                Show
+            </button>
+
+        </div>
+
+        <div class="strength-container">
+            <div id="strengthFill"></div>
+        </div>
+
+        <h3 id="strengthText">
+            Password Strength: Not Checked
+        </h3>
+
+        <div class="criteria">
+
+            <h3>Security Requirements</h3>
+
+            <p id="length">❌ At least 8 characters</p>
+
+            <p id="uppercase">❌ Uppercase letter (A-Z)</p>
+
+            <p id="lowercase">❌ Lowercase letter (a-z)</p>
+
+            <p id="number">❌ Number (0-9)</p>
+
+            <p id="special">❌ Special character (!@#$%)</p>
+
+        </div>
+
+        <p id="feedback">
+            Enter a password to check its strength.
+        </p>
+
+        <button type="button" id="resetButton" class="reset">
+            Reset Password
+        </button>
+
+    </main>
+
+    <footer>
+
+        <p>Developed by RAWANA</p>
+
+        <p>Prodigy Infotech | Cyber Security Task 03</p>
+
+    </footer>
+
+    <!-- JavaScript File -->
+    <script src="script.js"></script>
+
+</body>
+</html>
