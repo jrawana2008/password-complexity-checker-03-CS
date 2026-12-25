@@ -7,6 +7,7 @@ const feedback = document.getElementById("feedback");
 
 const togglePassword = document.getElementById("togglePassword");
 const resetButton = document.getElementById("resetButton");
+const crackTime = document.getElementById("crackTime");
 
 // Update Security Criteria
 function updateCriteria(id, condition, text) {
@@ -16,10 +17,53 @@ function updateCriteria(id, condition, text) {
         (condition ? "✅ " : "❌ ") + text;
 }
 
+// Estimate Password Crack Time
+function estimateCrackTime(value) {
+
+    if (!value) {
+        crackTime.textContent =
+            "Enter a password to see the estimate";
+        return;
+    }
+
+    let pool = 0;
+
+    if (/[a-z]/.test(value)) pool += 26;
+    if (/[A-Z]/.test(value)) pool += 26;
+    if (/[0-9]/.test(value)) pool += 10;
+    if (/[^A-Za-z0-9]/.test(value)) pool += 32;
+
+    const combinations = Math.pow(pool, value.length);
+    const seconds = combinations / (2 * 1e9);
+    const years = seconds / 31536000;
+
+    let result;
+
+    if (seconds < 60) {
+        result = Math.ceil(seconds) + " seconds";
+    } else if (seconds < 3600) {
+        result = Math.ceil(seconds / 60) + " minutes";
+    } else if (seconds < 86400) {
+        result = Math.ceil(seconds / 3600) + " hours";
+    } else if (seconds < 31536000) {
+        result = Math.ceil(seconds / 86400) + " days";
+    } else if (Number.isFinite(years)) {
+        result = years.toExponential(2) + " years";
+    } else {
+        result = "An extremely long time";
+    }
+
+    crackTime.textContent =
+        result + " (rough estimate only)";
+}
+
 // Password Checking Function
 function checkPassword() {
 
     const value = password.value;
+
+    // Update Crack Time
+    estimateCrackTime(value);
 
     // Password Security Conditions
     const hasLength = value.length >= 8;
@@ -58,12 +102,9 @@ function checkPassword() {
             "Enter a password to check its strength.";
 
         strengthFill.style.width = "0%";
-
         strengthFill.style.background = "#ff4d4d";
 
-    }
-
-    else if (score <= 2) {
+    } else if (score <= 2) {
 
         strengthText.textContent =
             "Password Strength: Weak";
@@ -73,9 +114,7 @@ function checkPassword() {
 
         strengthFill.style.background = "#ff4d4d";
 
-    }
-
-    else if (score <= 4) {
+    } else if (score <= 4) {
 
         strengthText.textContent =
             "Password Strength: Medium";
@@ -85,9 +124,7 @@ function checkPassword() {
 
         strengthFill.style.background = "#ffb020";
 
-    }
-
-    else {
+    } else {
 
         strengthText.textContent =
             "Password Strength: Strong";
@@ -107,15 +144,11 @@ password.addEventListener("input", checkPassword);
 togglePassword.addEventListener("click", function () {
 
     if (password.type === "password") {
-
         password.type = "text";
         togglePassword.textContent = "Hide";
-
     } else {
-
         password.type = "password";
         togglePassword.textContent = "Show";
-
     }
 
 });
@@ -124,9 +157,7 @@ togglePassword.addEventListener("click", function () {
 resetButton.addEventListener("click", function () {
 
     password.value = "";
-
     password.type = "password";
-
     togglePassword.textContent = "Show";
 
     checkPassword();
@@ -135,3 +166,4 @@ resetButton.addEventListener("click", function () {
 
 // Initial Check
 checkPassword();
+
