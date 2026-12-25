@@ -12,17 +12,14 @@ const crackTime = document.getElementById("crackTime");
 // Update Security Criteria
 function updateCriteria(id, condition, text) {
     const element = document.getElementById(id);
-
-    element.textContent =
-        (condition ? "✅ " : "❌ ") + text;
+    element.textContent = (condition ? "✅ " : "❌ ") + text;
 }
 
 // Estimate Password Crack Time
 function estimateCrackTime(value) {
 
     if (!value) {
-        crackTime.textContent =
-            "Enter a password to see the estimate";
+        crackTime.textContent = "Enter a password to see the estimate";
         return;
     }
 
@@ -53,8 +50,7 @@ function estimateCrackTime(value) {
         result = "An extremely long time";
     }
 
-    crackTime.textContent =
-        result + " (rough estimate only)";
+    crackTime.textContent = result + " (rough estimate only)";
 }
 
 // Password Checking Function
@@ -62,7 +58,6 @@ function checkPassword() {
 
     const value = password.value;
 
-    // Update Crack Time
     estimateCrackTime(value);
 
     // Password Security Conditions
@@ -89,49 +84,32 @@ function checkPassword() {
     ].filter(Boolean).length;
 
     const percentage = score * 20;
-
     strengthFill.style.width = percentage + "%";
 
     // Display Password Strength
     if (value.length === 0) {
 
-        strengthText.textContent =
-            "Password Strength: Not Checked";
-
-        feedback.textContent =
-            "Enter a password to check its strength.";
-
+        strengthText.textContent = "Password Strength: Not Checked";
+        feedback.textContent = "Enter a password to check its strength.";
         strengthFill.style.width = "0%";
         strengthFill.style.background = "#ff4d4d";
 
     } else if (score <= 2) {
 
-        strengthText.textContent =
-            "Password Strength: Weak";
-
-        feedback.textContent =
-            "Your password needs improvement.";
-
+        strengthText.textContent = "Password Strength: Weak";
+        feedback.textContent = "Your password needs improvement.";
         strengthFill.style.background = "#ff4d4d";
 
     } else if (score <= 4) {
 
-        strengthText.textContent =
-            "Password Strength: Medium";
-
-        feedback.textContent =
-            "Good! Add missing criteria to improve security.";
-
+        strengthText.textContent = "Password Strength: Medium";
+        feedback.textContent = "Good! Add missing criteria to improve security.";
         strengthFill.style.background = "#ffb020";
 
     } else {
 
-        strengthText.textContent =
-            "Password Strength: Strong";
-
-        feedback.textContent =
-            "Excellent! All security criteria are satisfied.";
-
+        strengthText.textContent = "Password Strength: Strong";
+        feedback.textContent = "Excellent! All security criteria are satisfied.";
         strengthFill.style.background = "#20d68b";
 
     }
@@ -166,4 +144,5 @@ resetButton.addEventListener("click", function () {
 
 // Initial Check
 checkPassword();
+
 
